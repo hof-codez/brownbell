@@ -28,6 +28,18 @@ export function RulesPage({ scrollToId }: RulesPageProps) {
 
     return (
         <div className="space-y-4">
+            <RuleSection title="When each award ends">
+                <p>
+                    <span className="text-chalk">Brown Bell, Next Up and Season of Boom</span> score every week
+                    through <span className="text-chalk">Week 18</span>, the last week of the NFL regular season.
+                </p>
+                <p>
+                    <span className="text-chalk">Showdown</span> (the weekly head-to-head bonus) ends after{' '}
+                    <span className="text-chalk">Week 14</span>, the last week of the league&rsquo;s regular season.
+                    There are no Showdown matchups in the playoffs.
+                </p>
+            </RuleSection>
+
             <section className="rounded-lg border border-panel-line bg-panel p-5">
                 <div className="flex items-center gap-2">
                     <BellIcon className="h-5 w-5 text-bell" />
