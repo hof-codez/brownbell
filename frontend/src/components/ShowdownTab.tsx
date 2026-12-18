@@ -10,6 +10,7 @@ import { PredictionStandings } from './PredictionStandings';
 import { TauntBox } from './TauntBox';
 import { PlayerGameInfo } from './PlayerGameInfo';
 import type { TeamWithDuos, NFLGameInfo } from '../types';
+import { REGULAR_SEASON_WEEKS } from '../lib/bonusSchedule';
 
 // The owner's own answer to "ready to move on to next week?" - the only
 // thing that moves Showdown off a week before the season's Wednesday
@@ -385,6 +386,19 @@ export function ShowdownTab({ teams, myTeamId, deviceToken, onLearnMore, duoName
                     )}
                 </p>
             </div>
+
+            {currentWeek > REGULAR_SEASON_WEEKS && (
+                <div className="mb-4 rounded-lg border border-bell/50 bg-bell/10 p-4">
+                    <p className="font-body text-sm text-chalk">
+                        Showdown ended after Week {REGULAR_SEASON_WEEKS}, the last week of the regular season.
+                    </p>
+                    <p className="mt-1 font-body text-xs text-chalk-dim">
+                        There are no new matchups. Week {REGULAR_SEASON_WEEKS} below is the final one. Check Season
+                        for the final bonus standings. Your Brown Bell, Next Up and Boom scores keep counting on
+                        the Teams tab.
+                    </p>
+                </div>
+            )}
 
             {showMoveOnPrompt && (
                 <div className="mb-4 rounded-lg border border-bell/50 bg-bell/10 p-4">
