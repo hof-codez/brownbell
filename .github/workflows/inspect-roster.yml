@@ -1,0 +1,16 @@
+name: Inspect Roster (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      roster_id:
+        description: Sleeper roster id
+        required: true
+        default: '10'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: ROSTER_ID="${{ inputs.roster_id }}" SLEEPER_LEAGUE_ID="${{ secrets.SLEEPER_LEAGUE_ID }}" node inspect-roster.js
