@@ -1,3 +1,4 @@
+import { fetchAllRows } from '../lib/fetchAllRows';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import type { TeamWithDuos } from '../types';
@@ -51,9 +52,9 @@ export function useWeeklyRecap(teams: TeamWithDuos[], week: number) {
             const ref = (teamId: string): TeamRef => ({ teamId, teamName: teamNameById[teamId] || 'Unknown' });
 
             const [scoresRes, bonusRes] = await Promise.all([
-                supabase.from('weekly_scores')
+                fetchAllRows(() => supabase.from('weekly_scores')
                     .select('team_id, award_type, week, points, sleeper_player_id, player_name, was_bye')
-                    .in('team_id', teamIds),
+                    .in('team_id', teamIds)),
                 supabase.from('bonus_results')
                     .select('team_id, week, opponent_team_id, team_score, opponent_score, outcome, is_final')
                     .in('team_id', teamIds)

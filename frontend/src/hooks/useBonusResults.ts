@@ -1,3 +1,4 @@
+import { fetchAllRows } from '../lib/fetchAllRows';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { getCurrentWeek } from '../lib/displayWeek';
@@ -128,10 +129,10 @@ export function useBonusResults(teamsWithDuos: TeamWithDuos[]): UseBonusResultsR
                     .in('team_id', teamIds),
                 // Only Main Award scores are relevant here - bonus matchups are a
                 // Main Award mechanic, Next Up never enters into this.
-                supabase.from('weekly_scores')
+                fetchAllRows(() => supabase.from('weekly_scores')
                     .select('team_id, week, sleeper_player_id, points, player_name, player_position, sub_source, sub_original_name, sub_reason')
                     .eq('award_type', 'main')
-                    .in('team_id', teamIds)
+                    .in('team_id', teamIds))
             ]);
 
             if (cancelled) return;

@@ -1,3 +1,4 @@
+import { fetchAllRows } from '../lib/fetchAllRows';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { LIVE_SCORE_POLL_INTERVAL_MS } from '../lib/livePolling';
@@ -65,10 +66,10 @@ export function useLeagueScores(teams: TeamWithDuos[]): UseLeagueScoresResult {
 
         async function load() {
             const teamIds = teams.map(t => t.team.id);
-            const { data, error: fetchError } = await supabase
+            const { data, error: fetchError } = await fetchAllRows(() => supabase
                 .from('weekly_scores')
                 .select('team_id, award_type, week, sleeper_player_id, points, player_name, player_position, was_bye, player_index')
-                .in('team_id', teamIds);
+                .in('team_id', teamIds));
 
             if (cancelled) return;
 
