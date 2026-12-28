@@ -1578,7 +1578,13 @@ class BrownBellAutomator {
         // the result between two calls microseconds apart for what is
         // actually an identical timestamp.
         let originalKickoffDate = null;
-        if (originalPlayerSleeperId) {
+        // The "not earlier than the player being replaced" rule only makes sense
+        // while that player is still on this roster and playing for this duo.
+        // A player who has left the team (traded or released) can't be peeked at,
+        // so the slot is just empty. Applying the rule there blocked every
+        // candidate whenever the departed player's own game was late in the week,
+        // and left the slot empty even with eligible players available.
+        if (originalPlayerSleeperId && roster.players.includes(originalPlayerSleeperId)) {
             const value = await this.getKickoffDate(originalPlayerSleeperId, week);
             if (value instanceof Date) originalKickoffDate = value;
         }
